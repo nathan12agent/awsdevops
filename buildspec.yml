@@ -1,1 +1,12 @@
-"version: 0.2\nphases:\n  install:\n    commands:\n      - echo \"No dependencies needed.\"\n  build:\n    commands:\n      - echo \"Build started on \`date\`\"\n  post_build:\n    commands:\n      - echo \"Deploying to S3...\"\n      - aws s3 sync . s3://dn-exp-9-devops --delete"  
+version: 0.2
+phases:
+  install:
+    commands:
+      - echo "No dependencies needed."
+  build:
+    commands:
+      - echo "Build started on $(date)"
+  post_build:
+    commands:
+      - echo "Deploying to S3..."
+      - aws s3 sync . s3://dn-exp-9-devops --delete
